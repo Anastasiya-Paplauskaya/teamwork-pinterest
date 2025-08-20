@@ -1,0 +1,169 @@
+
+/* Reset и базовые стили */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body {
+	font-family: 'Segoe UI', sans-serif;
+	background-color:#f9f9f9;
+	color: #111;
+}
+
+  /* Хэдер */
+.app__header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 12px 24px;
+	border-bottom: 1px solid #ddd;
+	background-color: white;
+	position: sticky;
+	top: 0;
+	z-index: 10;
+}
+
+.app__header h1 {
+	font-size: 24px;
+	font-weight: bold;
+	color: #e60023;
+}
+
+#logo {
+	font-size: 30px;
+	font-weight: bold;
+	color: #e60023;
+	text-decoration: none;
+}
+
+.header__search {
+	flex: 1;
+	margin: 0 24px;
+}
+.search__wrapper {
+	position: relative;
+	display: inline-block;
+	}
+
+.spinner {
+	position: absolute;
+	right: 10px;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 18px;
+	height: 18px;
+	border: 2px solid #ccc;
+	border-top-color: #e60023;
+	border-radius: 50%;
+	animation: spin 0.6s linear infinite;
+	}
+
+	@keyframes spin {
+	to {
+		transform: translateY(-50%) rotate(360deg);
+	}
+	}
+.search__input {
+	width: 100%;
+	padding: 8px 12px;
+	border-radius: 24px;
+	border: 1px solid #ccc;
+	outline: none;
+	font-size: 14px;
+}
+
+#searchInput {
+	border-radius: 20px;
+	border: 1px solid #ccc;
+	padding: 8px 16px;
+	width: 300px;
+	font-size: 14px;
+}
+
+  /* Кнопка "Доска" */
+.header__boards {
+	position: relative;
+}
+
+.boards__btn {
+	background-color: #e60023;
+	color: white;
+	padding: 8px 16px;
+	border-radius: 24px;
+	border: none;
+	cursor: pointer;
+	font-size: 14px;
+}
+
+  /* Выпадающий список */
+.boards__dropdown {
+	position: absolute;
+	top: 42px;
+	right: 0;
+	background: white;
+	border: 1px solid #ddd;
+	border-radius: 8px;
+	min-width: 160px;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+	z-index: 100;
+}
+.boards__dropdown-item {
+	padding: 10px 16px;
+	cursor: pointer;
+	font-size: 14px;
+	transition: background 0.2s ease;
+}
+
+.boards__dropdown-item:hover {
+	background-color: #f0f0f0;
+}
+
+.hidden {
+	display: none;
+}
+
+  /* Сетка пинов */
+.pins__grid {
+	column-count: 5;
+	column-gap: 16px;
+	padding: 24px;
+	max-width: 1600px;
+	margin: 0 auto;
+	}
+
+	@media (max-width: 1200px) {
+	.pins__grid {
+		grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+	}
+	}
+
+	@media (max-width: 768px) {
+	.pins__grid {
+		grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+	}
+	}
+
+	@media (max-width: 480px) {
+	.pins__grid {
+		grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+	}
+	}
+
+	.pins__grid > div {
+	display: block;
+	width: 100%;
+	margin-bottom: 16px;
+	border-radius: 12px;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+	overflow: hidden;
+	break-inside: avoid;
+}
+
+.pins__grid img {
+	width: 100%;
+	height: auto;
+	display: block;
+	object-fit: cover;
+}  
